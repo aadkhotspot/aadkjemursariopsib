@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WiFi Access — AADK JEMURSARI</title>
+  <style>
+    :root {
+      --accent: #ff6a00;
+      --accent-glow: rgba(255, 106, 0, 0.35);
+      --text: #ffffff;
+      --muted: #c8c8c8;
+      --error: #ff4d4f;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    body {
+      background-color: #0c0c0e;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      background-color: #0c0c0e;
+      background-image: url('background.webp');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      z-index: 0;
+      will-change: opacity, transform, filter;
+      animation: bgSmoothIn 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .bg-layer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+    }
+
+    @keyframes bgSmoothIn {
+      0% {
+        opacity: 0;
+        filter: blur(10px);
+        transform: scale(1.045);
+      }
+      100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: scale(1);
+      }
+    }
+
+    @keyframes cardSmoothIn {
+      0% {
+        opacity: 0;
+        filter: blur(10px);
+        transform: translateY(18px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes logoPulse {
+      0%, 100% {
+        opacity: 0.78;
+        filter: drop-shadow(0 0 4px rgba(255, 245, 230, 0.25));
+      }
+      50% {
+        opacity: 1;
+        filter: drop-shadow(0 0 12px rgba(255, 245, 230, 0.85))
+                drop-shadow(0 0 22px rgba(255, 220, 185, 0.45));
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+      background: rgba(20, 20, 24, 0.32);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+      border-radius: 24px;
+      padding: 36px 28px 24px;
+      will-change: opacity, transform, filter;
+      animation: cardSmoothIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+    }
+
+    .logo {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .logo img {
+      width: auto;
+      max-width: 130px;
+      height: 94px;
+      object-fit: contain;
+      display: inline-block;
+      will-change: opacity, filter;
+      animation: logoPulse 2.6s ease-in-out infinite;
+    }
+
+    .badge-wrap {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 4px 14px;
+      border-radius: 999px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    p.desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    input {
+      width: 100%;
+      padding: 13px 14px;
+      font-size: 15px;
+      color: var(--text);
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input::placeholder {
+      color: rgba(200, 200, 200, 0.65);
+    }
+
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #0c0c0e;
+      background: linear-gradient(180deg, #ff7b1a 0%, var(--accent) 100%);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(255, 106, 0, 0.45);
+      transition: transform 0.12s, opacity 0.2s;
+      margin-top: 10px;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .msg {
+      margin-top: 12px;
+      font-size: 12.5px;
+      min-height: 18px;
+      color: var(--error);
+    }
+
+    .footer-brand {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--muted);
+    }
+
+    .footer-brand svg {
+      width: 14px;
+      height: 14px;
+      fill: var(--accent);
+    }
+
+    .footer-brand span em {
+      color: var(--accent);
+      font-style: normal;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-layer" aria-hidden="true"></div>
+
+  <div class="card">
+    <div class="logo">
+      <img src="logo.png" alt="AADK JEMURSARI" />
+    </div>
+
+    <div class="badge-wrap">
+      <span class="badge">Free WiFi Access</span>
+    </div>
+    <h1>Welcome!</h1>
+    <p class="desc">Enter your name and active phone number to get online.</p>
+
+    <form id="githubTestForm">
+      <div class="form-group">
+        <label for="namaInput">Your Name</label>
+        <input id="namaInput" type="text" placeholder="Contoh : Gibran" autocomplete="name" required />
+      </div>
+
+      <div class="form-group">
+        <label for="hpInput">Phone / WhatsApp Number</label>
+        <input id="hpInput" type="tel" placeholder="Contoh : 081234567890" inputmode="numeric" autocomplete="tel" required />
+      </div>
+
+      <button id="submitBtn" class="btn" type="submit">Done</button>
+      <div id="statusMsg" class="msg"></div>
+    </form>
+
+    <div class="footer-brand">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 21a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm0-5.75c-1.85 0-3.55-.75-4.81-1.97l1.42-1.42A4.7 4.7 0 0 1 12 13.25c1.28 0 2.45-.51 3.39-1.39l1.42 1.42A6.71 6.71 0 0 1 12 15.25zm0-4.5c-3.1 0-5.91-1.25-8-3.27l1.42-1.42A9.15 9.15 0 0 1 12 8.75c2.47 0 4.7-.98 6.33-2.58L19.75 7.6a11.16 11.16 0 0 1-7.75 3.15zM12 4a15.82 15.82 0 0 0-11.23 4.6l1.42 1.42A13.84 13.84 0 0 1 12 6c3.78 0 7.21-1.51 9.72-3.96L23.14 3.46A15.82 15.82 0 0 0 12 4z"/>
+      </svg>
+      <span>Internet Provided by <em>BLiP</em></span>
+    </div>
+  </div>
+
+  <script>
+    const GSHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwQThRBtITpulKR3WMvsvn0hvXm7Wdk7ULqJgQgV08ulKnwAOzINieosR0B55ZG0_2n/exec";
+    const NEXT_PAGE = "alogin-lokal.html";
+
+    const form = document.getElementById("githubTestForm");
+    const namaInput = document.getElementById("namaInput");
+    const hpInput = document.getElementById("hpInput");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusMsg = document.getElementById("statusMsg");
+
+    namaInput.addEventListener("input", function () {
+      const start = this.selectionStart;
+      const end = this.selectionEnd;
+      const formatted = this.value.replace(/(^|\s+)([a-zA-Z])/g, function (_, space, char) {
+        return space + char.toUpperCase();
+      });
+      if (formatted !== this.value) {
+        this.value = formatted;
+        if (typeof start === "number" && typeof end === "number") {
+          this.setSelectionRange(start, end);
+        }
+      }
+    });
+
+    hpInput.addEventListener("input", function () {
+      this.value = this.value.replace(/[^0-9]/g, "");
+    });
+
+    function normalizePhone(raw) {
+      let clean = raw.replace(/[^0-9]/g, "");
+      if (clean.startsWith("62")) {
+        clean = "0" + clean.slice(2);
+      }
+      return clean;
+    }
+
+    function sendToGoogleSheet(payload) {
+      if (!GSHEET_WEBHOOK_URL || GSHEET_WEBHOOK_URL.indexOf("http") !== 0) {
+        return Promise.resolve();
+      }
+
+      return Promise.race([
+        fetch(GSHEET_WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        }).catch(function () {}),
+        new Promise(function (resolve) {
+          setTimeout(resolve, 1500);
+        })
+      ]);
+    }
+
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      statusMsg.textContent = "";
+
+      const nama = namaInput.value.trim();
+      const hp = normalizePhone(hpInput.value.trim());
+
+      if (nama.length < 2 || /^[0-9\s]+$/.test(nama)) {
+        statusMsg.textContent = "Please enter a valid name.";
+        namaInput.focus();
+        return;
+      }
+
+      if (!/^08[0-9]{8,12}$/.test(hp)) {
+        statusMsg.textContent = "Please enter a valid phone number";
+        hpInput.focus();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Connecting...";
+
+      sessionStorage.setItem("guestName", nama);
+
+      await sendToGoogleSheet({
+        nama: nama,
+        no_hp: hp,
+        mac: "github-pages-test",
+        ip: "browser-client"
+      });
+
+      window.location.href = NEXT_PAGE;
+    });
+  </script>
+</body>
+</html>

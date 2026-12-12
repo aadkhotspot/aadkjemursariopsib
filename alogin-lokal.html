@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connected — AADK JEMURSARI</title>
+  <style>
+    :root {
+      --accent: #ff6a00;
+      --accent-glow: rgba(255, 106, 0, 0.35);
+      --text: #ffffff;
+      --cream: #f3e5d8;
+      --location-text: #d8d2cb;
+      --muted: #c8c8c8;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #000000;
+      color: var(--text);
+    }
+
+    #scene {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background-color: #0c0c0e;
+      background-image: url('background.webp');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px 32px;
+      will-change: opacity, transform;
+      animation: bgSmoothIn 1.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    #scene::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(0, 0, 0, 0.48) 0%, rgba(0, 0, 0, 0.78) 100%);
+      z-index: 0;
+      animation: overlayFadeIn 1.1s ease-out both;
+    }
+
+    #scene.dissolving {
+      pointer-events: none;
+      animation: sceneFadeOut 1.15s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
+    @keyframes overlayFadeIn {
+      0% {
+        opacity: 0.2;
+      }
+      100% {
+        opacity: 1;
+      }
+    }
+
+    @keyframes bgSmoothIn {
+      0% {
+        opacity: 0;
+        transform: scale(1.05);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes elementSmoothIn {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 18px, 0);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @keyframes sceneFadeOut {
+      0% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.03);
+      }
+    }
+
+    @keyframes logoPulse {
+      0%, 100% {
+        opacity: 0.78;
+        filter: drop-shadow(0 0 4px rgba(255, 245, 230, 0.25));
+      }
+      50% {
+        opacity: 1;
+        filter: drop-shadow(0 0 12px rgba(255, 245, 230, 0.85))
+                drop-shadow(0 0 22px rgba(255, 220, 185, 0.45));
+      }
+    }
+
+    @keyframes btnPulse {
+      0%, 100% {
+        opacity: 0.78;
+        filter: drop-shadow(0 0 5px rgba(255, 106, 0, 0.28));
+      }
+      50% {
+        opacity: 1;
+        filter: drop-shadow(0 0 14px rgba(255, 106, 0, 0.75))
+                drop-shadow(0 0 24px rgba(255, 138, 56, 0.4));
+      }
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 500px;
+      min-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85);
+    }
+
+    .top-brand {
+      padding-top: 4px;
+      opacity: 0;
+      animation: elementSmoothIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
+    }
+
+    .brand-logo {
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .brand-logo img {
+      width: auto;
+      max-width: 120px;
+      height: 84px;
+      object-fit: contain;
+      display: inline-block;
+      transform: translate3d(0, 0, 0);
+      will-change: opacity, filter;
+      animation: logoPulse 2.6s ease-in-out infinite;
+    }
+
+    .tagline {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 2.6px;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    .divider {
+      width: 170px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      margin: 0 auto;
+    }
+
+    .middle-status {
+      padding: 18px 0;
+      opacity: 0;
+      animation: elementSmoothIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.36s forwards;
+    }
+
+    .greeting {
+      font-size: 29px;
+      font-weight: 700;
+      color: var(--text);
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.92), 0 0 24px rgba(0, 0, 0, 0.55);
+      margin-bottom: 10px;
+    }
+
+    .connected-status {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--text);
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.92), 0 0 24px rgba(0, 0, 0, 0.55);
+      margin-bottom: 14px;
+    }
+
+    .vibe-line {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--cream);
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.92), 0 0 24px rgba(0, 0, 0, 0.55);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .location-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--location-text);
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.95), 0 0 24px rgba(0, 0, 0, 0.6);
+    }
+
+    .bottom-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 4px;
+      opacity: 0;
+      animation: elementSmoothIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.52s forwards;
+    }
+
+    .finish-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 240px;
+      padding: 14px 32px;
+      background: var(--accent);
+      border: none;
+      border-radius: 10px;
+      box-shadow: 0 4px 18px var(--accent-glow);
+      color: #0c0c0e;
+      font-size: 15px;
+      font-weight: 700;
+      text-shadow: none;
+      cursor: pointer;
+      transform: translate3d(0, 0, 0);
+      will-change: opacity, filter;
+      animation: btnPulse 2.6s ease-in-out infinite;
+      transition: transform 0.12s, opacity 0.2s;
+    }
+
+    .finish-btn:active:not(:disabled) {
+      animation: none;
+      opacity: 1;
+      transform: scale(0.98);
+    }
+
+    .finish-btn:disabled {
+      animation: none;
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .footer-brand {
+      margin-top: 24px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--muted);
+      text-shadow: none;
+    }
+
+    .footer-brand svg {
+      width: 14px;
+      height: 14px;
+      fill: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .footer-brand span em {
+      color: var(--accent);
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    #dustCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <div id="scene">
+    <div class="content" id="contentBlock">
+      <div class="top-brand">
+        <div class="brand-logo">
+          <img src="logo.png" alt="AADK JEMURSARI" />
+        </div>
+        <div class="tagline">COFFEE &bull; CONNECT &bull; REPEAT</div>
+        <div class="divider"></div>
+      </div>
+
+      <div class="middle-status">
+        <div id="greetingText" class="greeting">Hey, Guest! &#128075;</div>
+        <div class="connected-status">You're Connected!</div>
+        <p class="vibe-line">"Enjoy Your Internet and Coffee in Good Vibes"</p>
+        <div class="location-label">AADK JEMURSARI</div>
+      </div>
+
+      <div class="bottom-section">
+        <button id="finishBtn" class="finish-btn" type="button">Check Today's Special Deal</button>
+        <div class="footer-brand">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 21a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm0-5.75c-1.85 0-3.55-.75-4.81-1.97l1.42-1.42A4.7 4.7 0 0 1 12 13.25c1.28 0 2.45-.51 3.39-1.39l1.42 1.42A6.71 6.71 0 0 1 12 15.25zm0-4.5c-3.1 0-5.91-1.25-8-3.27l1.42-1.42A9.15 9.15 0 0 1 12 8.75c2.47 0 4.7-.98 6.33-2.58L19.75 7.6a11.16 11.16 0 0 1-7.75 3.15zM12 4a15.82 15.82 0 0 0-11.23 4.6l1.42 1.42A13.84 13.84 0 0 1 12 6c3.78 0 7.21-1.51 9.72-3.96L23.14 3.46A15.82 15.82 0 0 0 12 4z"/>
+          </svg>
+          <span>Internet Provided by <em>BLiP</em></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="dustCanvas"></canvas>
+
+  <script>
+    const WA_PHONE_NUMBER = "6282302314000"; // Ganti dengan nomor WA reguler (format 628...), nanti tinggal ganti ke nomor WA Business
+    const WA_DEFAULT_MESSAGE = "Halo AADK, saya mau cek promo spesial hari ini";
+    const FINISH_REDIRECT_URL =
+      "https://wa.me/" +
+      WA_PHONE_NUMBER +
+      "?text=" +
+      encodeURIComponent(WA_DEFAULT_MESSAGE);
+
+    const guestName = (sessionStorage.getItem("guestName") || "").trim();
+    if (guestName) {
+      document.getElementById("greetingText").textContent = "Hey, " + guestName + "! 👋";
+    }
+
+    const scene = document.getElementById("scene");
+    const contentBlock = document.getElementById("contentBlock");
+    const finishBtn = document.getElementById("finishBtn");
+    const canvas = document.getElementById("dustCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    function spawnDustAndDissolve() {
+      const rect = contentBlock.getBoundingClientRect();
+      const particles = [];
+      const colors = ["#ff6a00", "#ff944d", "#ffffff", "#ffd1b3"];
+
+      for (let i = 0; i < 160; i++) {
+        const px = rect.left + Math.random() * rect.width;
+        const py = rect.top + Math.random() * rect.height;
+        const angle = (Math.random() - 0.5) * Math.PI * 1.4 - Math.PI / 2;
+        const speed = 0.8 + Math.random() * 3.4;
+
+        particles.push({
+          x: px,
+          y: py,
+          vx: Math.cos(angle) * speed + (Math.random() - 0.5) * 1.5,
+          vy: Math.sin(angle) * speed - Math.random() * 1.2,
+          size: 1.5 + Math.random() * 3.2,
+          alpha: 0.95,
+          decay: 0.011 + Math.random() * 0.012,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+
+      scene.classList.add("dissolving");
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          if (p.alpha <= 0) continue;
+          alive = true;
+
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.99;
+          p.alpha -= p.decay;
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.fillStyle = p.color;
+          ctx.shadowBlur = 8;
+          ctx.shadowColor = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        if (alive) {
+          requestAnimationFrame(animate);
+        } else if (FINISH_REDIRECT_URL) {
+          window.location.href = FINISH_REDIRECT_URL;
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    finishBtn.addEventListener("click", function () {
+      finishBtn.disabled = true;
+      spawnDustAndDissolve();
+    });
+  </script>
+</body>
+</html>
