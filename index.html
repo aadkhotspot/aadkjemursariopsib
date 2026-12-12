@@ -3,14 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WiFi Access — AADK JEMURSARI</title>
+  <title>Welcome — AADK JEMURSARI</title>
   <style>
     :root {
       --accent: #ff6a00;
+      --accent-soft: rgba(255, 106, 0, 0.26);
       --accent-glow: rgba(255, 106, 0, 0.35);
       --text: #ffffff;
+      --cream: #f3e5d8;
       --muted: #c8c8c8;
-      --error: #ff4d4f;
+      --error: #ff5c5c;
     }
 
     *, *::before, *::after {
@@ -22,45 +24,53 @@
 
     html, body {
       width: 100%;
-      min-height: 100vh;
-    }
-
-    body {
+      min-height: 100%;
       background-color: #0c0c0e;
       color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      position: relative;
       overflow-x: hidden;
     }
 
-    .bg-layer {
-      position: fixed;
-      inset: 0;
+    #loginScene {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
       background-color: #0c0c0e;
-      background-image: url('background.webp');
+      background-image: url('bg-portrait.webp');
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
-      z-index: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px;
       will-change: opacity, transform, filter;
-      animation: bgSmoothIn 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: bgSmoothIn 1s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    .bg-layer::after {
+    @media (min-width: 768px) and (orientation: landscape) {
+      #loginScene {
+        background-image: url('bg-landscape.webp');
+      }
+    }
+
+    #loginScene::before {
       content: '';
       position: absolute;
       inset: 0;
-      background: rgba(0, 0, 0, 0.55);
+      background: radial-gradient(circle at center, rgba(0, 0, 0, 0.24) 0%, rgba(0, 0, 0, 0.62) 100%);
+      z-index: 0;
+    }
+
+    #loginScene.leaving {
+      pointer-events: none;
+      animation: sceneFadeOut 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
     }
 
     @keyframes bgSmoothIn {
       0% {
         opacity: 0;
-        filter: blur(10px);
-        transform: scale(1.045);
+        filter: blur(12px);
+        transform: scale(1.04);
       }
       100% {
         opacity: 1;
@@ -73,12 +83,25 @@
       0% {
         opacity: 0;
         filter: blur(10px);
-        transform: translateY(18px) scale(0.985);
+        transform: translateY(18px);
       }
       100% {
         opacity: 1;
         filter: blur(0);
-        transform: translateY(0) scale(1);
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes sceneFadeOut {
+      0% {
+        opacity: 1;
+        filter: blur(0px);
+        transform: scale(1);
+      }
+      100% {
+        opacity: 0;
+        filter: blur(8px);
+        transform: scale(1.02);
       }
     }
 
@@ -94,151 +117,202 @@
       }
     }
 
-    .card {
+    .glass-card {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 400px;
-      margin: 0 auto;
-      background: rgba(20, 20, 24, 0.32);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
-      border-radius: 24px;
-      padding: 36px 28px 24px;
-      will-change: opacity, transform, filter;
-      animation: cardSmoothIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+      max-width: 430px;
+      border-radius: 26px;
+      padding: 28px 24px 24px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 85% 32% at 50% 0%, rgba(255, 106, 0, 0.14), transparent 72%),
+        radial-gradient(ellipse 85% 32% at 50% 100%, rgba(255, 106, 0, 0.14), transparent 72%),
+        linear-gradient(155deg, rgba(255, 255, 255, 0.09) 0%, rgba(16, 15, 14, 0.24) 50%, rgba(255, 255, 255, 0.05) 100%);
+      backdrop-filter: blur(18px) saturate(145%);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.48),
+        inset 0 1px 1px rgba(255, 255, 255, 0.34),
+        inset 0 -1px 1px rgba(255, 106, 0, 0.22);
+      animation: cardSmoothIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
     }
 
-    .logo {
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 26px;
+      pointer-events: none;
+      background:
+        linear-gradient(125deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 32%, transparent 60%),
+        radial-gradient(circle at 85% 95%, rgba(255, 106, 0, 0.12), transparent 40%);
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .logo-wrap {
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
     }
 
-    .logo img {
+    .logo-wrap img {
       width: auto;
-      max-width: 130px;
-      height: 94px;
+      max-width: 112px;
+      height: 76px;
       object-fit: contain;
       display: inline-block;
       will-change: opacity, filter;
       animation: logoPulse 2.6s ease-in-out infinite;
     }
 
-    .badge-wrap {
-      text-align: center;
+    .access-pill-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .access-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--cream);
+      background: rgba(255, 106, 0, 0.12);
+      border: 1px solid rgba(255, 106, 0, 0.65);
+      box-shadow: 0 0 12px rgba(255, 106, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .welcome-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+      margin-bottom: 6px;
+      letter-spacing: -0.2px;
+    }
+
+    .welcome-sub {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--cream);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
       margin-bottom: 20px;
     }
 
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      padding: 4px 14px;
-      border-radius: 999px;
-      text-align: center;
-    }
-
-    h1 {
-      font-size: 26px;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: var(--text);
-    }
-
-    p.desc {
-      font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.55;
-      margin-bottom: 24px;
-    }
-
-    .form-group {
+    .field-group {
       margin-bottom: 16px;
     }
 
-    label {
+    .field-label {
       display: block;
       font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
-
-    input {
-      width: 100%;
-      padding: 13px 14px;
-      font-size: 15px;
-      color: var(--text);
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 10px;
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    input::placeholder {
-      color: rgba(200, 200, 200, 0.65);
-    }
-
-    input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-glow);
-    }
-
-    .btn {
-      width: 100%;
-      padding: 14px 16px;
-      font-size: 15px;
       font-weight: 700;
-      color: #0c0c0e;
-      background: linear-gradient(180deg, #ff7b1a 0%, var(--accent) 100%);
+      color: var(--text);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.75);
+      margin-bottom: 7px;
+    }
+
+    .glass-input {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(14, 13, 12, 0.36);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--text);
+      font-size: 14.5px;
+      outline: none;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .glass-input::placeholder {
+      color: rgba(235, 228, 220, 0.62);
+    }
+
+    .glass-input:focus {
+      border-color: var(--accent);
+      background: rgba(16, 15, 14, 0.55);
+      box-shadow: 0 0 0 3px var(--accent-soft), inset 0 1px 1px rgba(255, 255, 255, 0.16);
+    }
+
+    .glass-input.input-error {
+      border-color: var(--error);
+      box-shadow: 0 0 0 3px rgba(255, 92, 92, 0.22);
+    }
+
+    .error-msg {
+      display: none;
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #ff8585;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+    }
+
+    .error-msg.show {
+      display: block;
+    }
+
+    .done-btn {
+      width: 100%;
+      margin-top: 8px;
+      padding: 14px 24px;
       border: none;
       border-radius: 12px;
+      background: linear-gradient(180deg, #ff7b1a 0%, #ff6a00 55%, #e85d00 100%);
+      box-shadow:
+        0 6px 22px var(--accent-glow),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      color: #0c0c0e;
+      font-size: 15.5px;
+      font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(255, 106, 0, 0.45);
-      transition: transform 0.12s, opacity 0.2s;
-      margin-top: 10px;
+      transition: transform 0.12s ease, opacity 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .btn:active:not(:disabled) {
+    .done-btn:hover:not(:disabled) {
+      box-shadow:
+        0 8px 26px rgba(255, 106, 0, 0.48),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .done-btn:active:not(:disabled) {
       transform: scale(0.98);
     }
 
-    .btn:disabled {
-      opacity: 0.7;
+    .done-btn:disabled {
+      opacity: 0.72;
       cursor: not-allowed;
     }
 
-    .msg {
-      margin-top: 12px;
-      font-size: 12.5px;
-      min-height: 18px;
-      color: var(--error);
-    }
-
     .footer-brand {
-      margin-top: 24px;
-      padding-top: 16px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      text-align: center;
+      margin-top: 20px;
       font-size: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
       color: var(--muted);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8);
     }
 
     .footer-brand svg {
       width: 14px;
       height: 14px;
       fill: var(--accent);
+      flex-shrink: 0;
     }
 
     .footer-brand span em {
@@ -249,128 +323,136 @@
   </style>
 </head>
 <body>
-  <div class="bg-layer" aria-hidden="true"></div>
+  <div id="loginScene">
+    <div class="glass-card" id="cardBlock">
+      <div class="card-inner">
+        <div class="logo-wrap">
+          <img src="logo.png" alt="AADK JEMURSARI" />
+        </div>
 
-  <div class="card">
-    <div class="logo">
-      <img src="logo.png" alt="AADK JEMURSARI" />
-    </div>
+        <div class="access-pill-wrap">
+          <span class="access-pill">FREE WIFI ACCESS</span>
+        </div>
 
-    <div class="badge-wrap">
-      <span class="badge">Free WiFi Access</span>
-    </div>
-    <h1>Welcome!</h1>
-    <p class="desc">Enter your name and active phone number to get online.</p>
+        <h1 class="welcome-title">Welcome!</h1>
+        <p class="welcome-sub">Enter your name and active phone number to get online.</p>
 
-    <form id="githubTestForm">
-      <div class="form-group">
-        <label for="namaInput">Your Name</label>
-        <input id="namaInput" type="text" placeholder="Contoh : Gibran" autocomplete="name" required />
+        <form id="guestForm" novalidate>
+          <div class="field-group">
+            <label class="field-label" for="guestNameInput">Your Name</label>
+            <input
+              id="guestNameInput"
+              class="glass-input"
+              type="text"
+              placeholder="Contoh : Gibran"
+              autocomplete="name"
+            />
+            <div id="nameError" class="error-msg">Please enter your name.</div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="guestPhoneInput">Phone / WhatsApp Number</label>
+            <input
+              id="guestPhoneInput"
+              class="glass-input"
+              type="tel"
+              inputmode="tel"
+              placeholder="Contoh : 081234567890"
+              autocomplete="tel"
+            />
+            <div id="phoneError" class="error-msg">Please enter a valid phone number</div>
+          </div>
+
+          <button id="doneBtn" class="done-btn" type="submit">Done</button>
+        </form>
+
+        <div class="footer-brand">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 21a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm0-5.75c-1.85 0-3.55-.75-4.81-1.97l1.42-1.42A4.7 4.7 0 0 1 12 13.25c1.28 0 2.45-.51 3.39-1.39l1.42 1.42A6.71 6.71 0 0 1 12 15.25zm0-4.5c-3.1 0-5.91-1.25-8-3.27l1.42-1.42A9.15 9.15 0 0 1 12 8.75c2.47 0 4.7-.98 6.33-2.58L19.75 7.6a11.16 11.16 0 0 1-7.75 3.15zM12 4a15.82 15.82 0 0 0-11.23 4.6l1.42 1.42A13.84 13.84 0 0 1 12 6c3.78 0 7.21-1.51 9.72-3.96L23.14 3.46A15.82 15.82 0 0 0 12 4z"/>
+          </svg>
+          <span>Internet Provided by <em>BLiP</em></span>
+        </div>
       </div>
-
-      <div class="form-group">
-        <label for="hpInput">Phone / WhatsApp Number</label>
-        <input id="hpInput" type="tel" placeholder="Contoh : 081234567890" inputmode="numeric" autocomplete="tel" required />
-      </div>
-
-      <button id="submitBtn" class="btn" type="submit">Done</button>
-      <div id="statusMsg" class="msg"></div>
-    </form>
-
-    <div class="footer-brand">
-      <svg viewBox="0 0 24 24">
-        <path d="M12 21a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm0-5.75c-1.85 0-3.55-.75-4.81-1.97l1.42-1.42A4.7 4.7 0 0 1 12 13.25c1.28 0 2.45-.51 3.39-1.39l1.42 1.42A6.71 6.71 0 0 1 12 15.25zm0-4.5c-3.1 0-5.91-1.25-8-3.27l1.42-1.42A9.15 9.15 0 0 1 12 8.75c2.47 0 4.7-.98 6.33-2.58L19.75 7.6a11.16 11.16 0 0 1-7.75 3.15zM12 4a15.82 15.82 0 0 0-11.23 4.6l1.42 1.42A13.84 13.84 0 0 1 12 6c3.78 0 7.21-1.51 9.72-3.96L23.14 3.46A15.82 15.82 0 0 0 12 4z"/>
-      </svg>
-      <span>Internet Provided by <em>BLiP</em></span>
     </div>
   </div>
 
   <script>
-    const GSHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwQThRBtITpulKR3WMvsvn0hvXm7Wdk7ULqJgQgV08ulKnwAOzINieosR0B55ZG0_2n/exec";
     const NEXT_PAGE = "alogin-lokal.html";
 
-    const form = document.getElementById("githubTestForm");
-    const namaInput = document.getElementById("namaInput");
-    const hpInput = document.getElementById("hpInput");
-    const submitBtn = document.getElementById("submitBtn");
-    const statusMsg = document.getElementById("statusMsg");
+    const loginScene = document.getElementById("loginScene");
+    const guestForm = document.getElementById("guestForm");
+    const nameInput = document.getElementById("guestNameInput");
+    const phoneInput = document.getElementById("guestPhoneInput");
+    const nameError = document.getElementById("nameError");
+    const phoneError = document.getElementById("phoneError");
+    const doneBtn = document.getElementById("doneBtn");
 
-    namaInput.addEventListener("input", function () {
-      const start = this.selectionStart;
-      const end = this.selectionEnd;
-      const formatted = this.value.replace(/(^|\s+)([a-zA-Z])/g, function (_, space, char) {
-        return space + char.toUpperCase();
-      });
-      if (formatted !== this.value) {
-        this.value = formatted;
-        if (typeof start === "number" && typeof end === "number") {
-          this.setSelectionRange(start, end);
+    function capitalizeWords(str) {
+      return str
+        .replace(/\s+/g, " ")
+        .replace(/(^|\s|[-'])([a-zA-Z\u00C0-\u024F])/g, function (match, sep, ch) {
+          return sep + ch.toUpperCase();
+        });
+    }
+
+    function isValidPhone(rawValue) {
+      const cleaned = rawValue.replace(/[\s\-().+]/g, "");
+      if (!/^[0-9]{10,14}$/.test(cleaned)) return false;
+      return /^(08|628|8)[0-9]{7,12}$/.test(cleaned);
+    }
+
+    nameInput.addEventListener("input", function () {
+      const cursorPos = nameInput.selectionStart;
+      const beforeLen = nameInput.value.length;
+      const formatted = capitalizeWords(nameInput.value);
+      if (formatted !== nameInput.value) {
+        nameInput.value = formatted;
+        const diff = nameInput.value.length - beforeLen;
+        if (typeof cursorPos === "number") {
+          nameInput.setSelectionRange(Math.max(0, cursorPos + diff), Math.max(0, cursorPos + diff));
         }
       }
+      nameInput.classList.remove("input-error");
+      nameError.classList.remove("show");
     });
 
-    hpInput.addEventListener("input", function () {
-      this.value = this.value.replace(/[^0-9]/g, "");
+    phoneInput.addEventListener("input", function () {
+      phoneInput.classList.remove("input-error");
+      phoneError.classList.remove("show");
     });
 
-    function normalizePhone(raw) {
-      let clean = raw.replace(/[^0-9]/g, "");
-      if (clean.startsWith("62")) {
-        clean = "0" + clean.slice(2);
-      }
-      return clean;
-    }
-
-    function sendToGoogleSheet(payload) {
-      if (!GSHEET_WEBHOOK_URL || GSHEET_WEBHOOK_URL.indexOf("http") !== 0) {
-        return Promise.resolve();
-      }
-
-      return Promise.race([
-        fetch(GSHEET_WEBHOOK_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        }).catch(function () {}),
-        new Promise(function (resolve) {
-          setTimeout(resolve, 1500);
-        })
-      ]);
-    }
-
-    form.addEventListener("submit", async function (e) {
+    guestForm.addEventListener("submit", function (e) {
       e.preventDefault();
-      statusMsg.textContent = "";
 
-      const nama = namaInput.value.trim();
-      const hp = normalizePhone(hpInput.value.trim());
+      const nameVal = capitalizeWords(nameInput.value.trim());
+      nameInput.value = nameVal;
 
-      if (nama.length < 2 || /^[0-9\s]+$/.test(nama)) {
-        statusMsg.textContent = "Please enter a valid name.";
-        namaInput.focus();
-        return;
+      const phoneVal = phoneInput.value.trim();
+      let valid = true;
+
+      if (!nameVal) {
+        nameInput.classList.add("input-error");
+        nameError.classList.add("show");
+        valid = false;
       }
 
-      if (!/^08[0-9]{8,12}$/.test(hp)) {
-        statusMsg.textContent = "Please enter a valid phone number";
-        hpInput.focus();
-        return;
+      if (!isValidPhone(phoneVal)) {
+        phoneInput.classList.add("input-error");
+        phoneError.classList.add("show");
+        valid = false;
       }
 
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Connecting...";
+      if (!valid) return;
 
-      sessionStorage.setItem("guestName", nama);
+      sessionStorage.setItem("guestName", nameVal);
+      sessionStorage.setItem("guestPhone", phoneVal);
 
-      await sendToGoogleSheet({
-        nama: nama,
-        no_hp: hp,
-        mac: "github-pages-test",
-        ip: "browser-client"
-      });
+      doneBtn.disabled = true;
+      loginScene.classList.add("leaving");
 
-      window.location.href = NEXT_PAGE;
+      setTimeout(function () {
+        window.location.href = NEXT_PAGE;
+      }, 620);
     });
   </script>
 </body>
