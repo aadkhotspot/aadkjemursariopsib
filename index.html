@@ -377,6 +377,7 @@
   </div>
 
   <script>
+    const GSHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwQThRBtITpulKR3WMvsvn0hvXm7Wdk7ULqJgQgV08ulKnwAOzINieosR0B55ZG0_2n/exec";
     const NEXT_PAGE = "alogin-lokal.html";
 
     const loginScene = document.getElementById("loginScene");
@@ -395,10 +396,38 @@
         });
     }
 
+    function normalizePhone(raw) {
+      let clean = raw.replace(/[^0-9]/g, "");
+      if (clean.startsWith("62")) {
+        clean = "0" + clean.slice(2);
+      } else if (clean.startsWith("8")) {
+        clean = "0" + clean;
+      }
+      return clean;
+    }
+
     function isValidPhone(rawValue) {
       const cleaned = rawValue.replace(/[\s\-().+]/g, "");
       if (!/^[0-9]{10,14}$/.test(cleaned)) return false;
       return /^(08|628|8)[0-9]{7,12}$/.test(cleaned);
+    }
+
+    function sendToGoogleSheet(payload) {
+      if (!GSHEET_WEBHOOK_URL || GSHEET_WEBHOOK_URL.indexOf("http") !== 0) {
+        return Promise.resolve();
+      }
+
+      return Promise.race([
+        fetch(GSHEET_WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        }).catch(function () {}),
+        new Promise(function (resolve) {
+          setTimeout(resolve, 1500);
+        })
+      ]);
     }
 
     nameInput.addEventListener("input", function () {
@@ -421,7 +450,7 @@
       phoneError.classList.remove("show");
     });
 
-    guestForm.addEventListener("submit", function (e) {
+    guestForm.addEventListener("submit", async function (e) {
       e.preventDefault();
 
       const nameVal = capitalizeWords(nameInput.value.trim());
@@ -444,15 +473,27 @@
 
       if (!valid) return;
 
+      const normalizedHp = normalizePhone(phoneVal);
+
       sessionStorage.setItem("guestName", nameVal);
-      sessionStorage.setItem("guestPhone", phoneVal);
+      sessionStorage.setItem("guestPhone", normalizedHp);
 
       doneBtn.disabled = true;
       loginScene.classList.add("leaving");
 
-      setTimeout(function () {
-        window.location.href = NEXT_PAGE;
-      }, 620);
+      await Promise.all([
+        sendToGoogleSheet({
+          nama: nameVal,
+          no_hp: normalizedHp,
+          mac: "github-pages-test",
+          ip: "browser-client"
+        }),
+        new Promise(function (resolve) {
+          setTimeout(resolve, 620);
+        })
+      ]);
+
+      window.location.href = NEXT_PAGE;
     });
   </script>
 </body>
