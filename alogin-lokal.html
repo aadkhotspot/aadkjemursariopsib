@@ -34,7 +34,7 @@
       width: 100%;
       height: 100%;
       background-color: #0c0c0e;
-      background-image: url('background.webp');
+      background-image: url('bg-portrait.webp');
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
@@ -44,6 +44,12 @@
       padding: 40px 24px 32px;
       will-change: opacity, transform;
       animation: bgSmoothIn 1.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @media (min-width: 768px) and (orientation: landscape) {
+      #scene {
+        background-image: url('bg-landscape.webp');
+      }
     }
 
     #scene::before {
@@ -326,8 +332,8 @@
   <canvas id="dustCanvas"></canvas>
 
   <script>
-    const WA_PHONE_NUMBER = "6282302314000"; // Ganti dengan nomor WA reguler (format 628...), nanti tinggal ganti ke nomor WA Business
-    const WA_DEFAULT_MESSAGE = "Halo AADK, saya mau cek promo spesial hari ini";
+    const WA_PHONE_NUMBER = "628xxxxxxxxxx"; // Ganti dengan nomor WA reguler (format 628...), nanti tinggal ganti ke nomor WA Business
+    const WA_DEFAULT_MESSAGE = "Halo AADK Jemursari, saya mau cek promo spesial hari ini";
     const FINISH_REDIRECT_URL =
       "https://wa.me/" +
       WA_PHONE_NUMBER +
